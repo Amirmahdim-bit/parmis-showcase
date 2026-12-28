@@ -9,6 +9,7 @@ require('dotenv').config();
 const app = express();
 const PORT = process.env.PORT || 3000;
 const DATA = path.join(__dirname, 'data', 'products.json');
+fs.mkdirSync(path.dirname(DATA), { recursive: true });
 const UPLOADS = path.join(__dirname, 'uploads');
 fs.mkdirSync(UPLOADS, {recursive:true});
 if (!fs.existsSync(DATA)) fs.writeFileSync(DATA, '[]');
