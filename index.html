@@ -1,6 +1,68 @@
-<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>پارمیس | پوشاک زنانه</title><link rel="stylesheet" href="/styles.css"></head><body>
-<header><div class="brand">PARMIS <span>پارمیس</span></div><nav><a href="#products">مدل‌ها</a><a href="#contact">ارتباط با ما</a></nav></header>
-<section class="hero"><p>کالکشن جدید پارمیس</p><h1>استایل دلخواهت را پیدا کن</h1><p>مدل‌های منتخب پوشاک زنانه</p><a class="btn" href="#products">مشاهده مدل‌ها</a></section>
-<main><h2 id="products">مدل‌های پارمیس</h2><div id="list" class="products"></div>
-<section id="contact" class="contact"><h2>ارتباط با پارمیس</h2><p>با این شماره‌ها برای خرید از سراسر ایران تماس بگیرید</p><a href="tel:+989122521933">۰۹۱۲۲۵۲۱۹۳۳</a><a href="https://wa.me/989122521933">واتساپ</a><a href="https://t.me/imodeparmiss">تلگرام</a></section></main>
-<footer><a href="/admin.html">ورود مدیریت سایت</a><p>PARMIS ©</p></footer><script src="/app.js"></script></body></html>
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PARMIS | پوشاک زنانه</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fbf8f4;color:#352b2b;font-family:Vazirmatn,Tahoma,sans-serif}a{color:inherit;text-decoration:none}
+header{height:74px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eee5df}
+.brand{display:flex;align-items:center;gap:10px;color:#653d46;font:700 19px Georgia;letter-spacing:2px}.mark{width:37px;height:37px;border:1px solid #9a6d75;border-radius:50%;display:grid;place-items:center;font-style:italic;font-size:23px}.brand small{display:block;font:11px Tahoma;letter-spacing:0;text-align:center;margin-top:3px}
+nav{display:flex;gap:25px;font-size:12px;color:#65595a}.contact-top{border:1px solid #9a7378;padding:9px 16px;border-radius:30px;font-size:12px}
+.hero{padding:35px 8% 65px;display:grid;grid-template-columns:.85fr 1.15fr;gap:6%;align-items:center}.eyebrow{font:600 10px Georgia;letter-spacing:2px;color:#a4777c}.hero h1{font-size:clamp(48px,7vw,78px);line-height:1.28;margin:17px 0;color:#422f32;font-weight:500}.hero h1 em{font-style:normal;color:#a4777c}.hero p,.intro p,.section-head p,.contact p{line-height:2;color:#817475;font-size:14px}.btn{display:inline-block;background:#70464e;color:white;padding:13px 22px;margin-top:18px;border-radius:3px;font-size:13px}.hero-img{height:440px;position:relative;background:#e8ddd7}.hero-img img{width:100%;height:100%;object-fit:cover}.stamp{position:absolute;bottom:15px;left:15px;background:#fbf8f4;padding:9px 13px;font:11px Georgia;letter-spacing:1px}
+.intro{text-align:center;background:#f1e9e3;padding:52px 20px}.intro h2,.section-head h2,.contact h2{font-size:30px;font-weight:500;color:#493438;margin:10px 0}.intro p{max-width:520px;margin:auto}
+.collection{padding:65px 8%}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px}.section-head p{max-width:330px}.filters{display:flex;gap:9px;margin:25px 0;flex-wrap:wrap}.filter{border:1px solid #dfd1ca;background:transparent;color:#69595a;padding:8px 17px;border-radius:30px;font:inherit;font-size:12px}.filter.active{background:#70464e;color:white;border-color:#70464e}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.item-img{height:300px;position:relative;background:#eee}.item-img img{width:100%;height:100%;object-fit:cover}.tag{position:absolute;top:10px;right:10px;background:#fbf8f4;padding:6px 9px;font:9px Georgia;color:#7a555c}.item h3{margin:12px 0 3px;font-size:15px}.item p{margin:0 0 10px;color:#998c8b;font-size:11px}.item a{font-size:11px;color:#925e68;border-bottom:1px solid #d5b9bc;padding-bottom:3px}
+.contact{margin:0 8% 55px;background:#eee4de;padding:32px 5%;display:flex;justify-content:space-between;align-items:center;gap:20px}.contact h2{font-size:27px}.contact strong{font:600 19px Georgia;letter-spacing:1px;color:#70464e}.actions{display:flex;gap:12px;flex-wrap:wrap}.actions .btn{margin:0}.outline{border:1px solid #9a7378;padding:12px 19px;border-radius:3px;font-size:12px}
+footer{text-align:center;border-top:1px solid #eee5df;padding:28px 20px;color:#897c7c;font-size:11px}
+@media(max-width:760px){nav{display:none}.hero{grid-template-columns:1fr;padding:25px 6% 45px;gap:22px}.hero h1{font-size:55px}.hero-img{height:340px}.collection{padding:48px 6%}.grid{grid-template-columns:repeat(2,1fr);gap:13px}.item-img{height:245px}.section-head{display:block}.contact{margin:0 6% 40px;display:block;padding:25px 20px}.actions{margin-top:20px}.intro{padding:42px 18px}}
+</style>
+<style>
+/* PARMIS — نرم‌تر شدن گوشه‌های پنل‌ها و اجزا */
+.hero-img,
+.intro,
+.collection,
+.contact,
+.item,
+.item-img,
+.item-img img,
+.stamp,
+.btn,
+.contact-top,
+.outline,
+.filter,
+.brand-mark {
+  border-radius: 18px;
+}
+.hero-img { overflow: hidden; }
+.item { overflow: hidden; }
+.item-img { overflow: hidden; }
+.item-img img { display:block; }
+.stamp { border-radius: 12px; }
+.btn, .contact-top, .outline, .filter { border-radius: 999px; }
+.intro, .contact { border-radius: 24px; }
+@media (max-width:760px) {
+  .hero-img { border-radius: 22px; }
+  .item-img { border-radius: 18px; }
+}
+</style>
+
+</head>
+<body>
+<header><a class="brand" href="#"><span class="mark">P</span><span>PARMIS<small>پوشاک زنانه</small></span></a><nav><a href="#models">مدل‌ها</a><a href="#about">درباره پارمیس</a><a href="#contact">ارتباط</a></nav><a class="contact-top" href="https://wa.me/989122521933">ارتباط با ما</a></header>
+<main>
+<section class="hero"><div><span class="eyebrow">PARMIS WOMENSWEAR</span><h1>استایل تو،<br><em>امضای توست.</em></h1><p>مدل‌های منتخب پوشاک زنانه را ببین؛ برای اطلاع از قیمت، رنگ و موجودی با ما در ارتباط باش.</p><a class="btn" href="#models">دیدن کالکشن　←</a></div><div class="hero-img"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1100&q=85" alt="استایل پوشاک زنانه"><span class="stamp">NEW SEASON · PARMIS</span></div></section>
+<section class="intro" id="about"><span class="eyebrow">A LITTLE ABOUT US</span><h2>انتخابی برای سلیقه‌ی تو</h2><p>در پارمیس، مدل‌ها را با دقت انتخاب می‌کنیم تا برای استایل روزمره و لحظه‌های خاص، الهام تازه‌ای پیدا کنی.</p></section>
+<section class="collection" id="models"><div class="section-head"><div><span class="eyebrow">THE COLLECTION</span><h2>مدل‌های پارمیس</h2></div><p>برای پرسیدن قیمت و موجودی هر مدل، روی «جزئیات و استعلام» بزن.</p></div>
+<div class="filters"><button class="filter active" data-cat="all">همه مدل‌ها</button><button class="filter" data-cat="manto">مانتو</button><button class="filter" data-cat="shirt">شومیز</button><button class="filter" data-cat="set">ست</button><button class="filter" data-cat="dress">لباس</button></div>
+<div class="grid">
+<article class="item" data-cat="manto"><div class="item-img"><img src="https://images.unsplash.com/photo-1551232864-3f0890e580d9?auto=format&fit=crop&w=800&q=85" alt="مانتو"><span class="tag">PARMIS PICK</span></div><h3>مانتو مینیمال</h3><p>استایل روزمره · رنگ‌بندی متنوع</p><a href="https://wa.me/989122521933?text=سلام، درباره مانتو مینیمال پارمیس سوال دارم" target="_blank">جزئیات و استعلام ↗</a></article>
+<article class="item" data-cat="shirt"><div class="item-img"><img src="https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=800&q=85" alt="شومیز"><span class="tag">NEW</span></div><h3>شومیز کلاسیک</h3><p>مناسب استایل روزانه</p><a href="https://wa.me/989122521933?text=سلام، درباره شومیز کلاسیک پارمیس سوال دارم" target="_blank">جزئیات و استعلام ↗</a></article>
+<article class="item" data-cat="set"><div class="item-img"><img src="https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=800&q=85" alt="ست زنانه"><span class="tag">STYLE PICK</span></div><h3>ست خاص پارمیس</h3><p>هماهنگ و خوش‌استایل</p><a href="https://wa.me/989122521933?text=سلام، درباره ست پارمیس سوال دارم" target="_blank">جزئیات و استعلام ↗</a></article>
+<article class="item" data-cat="dress"><div class="item-img"><img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=800&q=85" alt="لباس مجلسی"><span class="tag">EDITOR'S CHOICE</span></div><h3>لباس مجلسی</h3><p>برای لحظه‌های خاص</p><a href="https://wa.me/989122521933?text=سلام، درباره لباس مجلسی پارمیس سوال دارم" target="_blank">جزئیات و استعلام ↗</a></article>
+</div></section>
+<section class="contact" id="contact"><div><span class="eyebrow">LET'S TALK</span><h2>مدلی چشم‌ات را گرفت؟</h2><p>برای اطلاع از قیمت، سایزبندی و موجودی پیام بده.</p><strong dir="ltr">09122521933</strong></div><div class="actions"><a class="btn" href="https://wa.me/989122521933" target="_blank">پیام در واتساپ ↗</a><a class="outline" href="tel:+989122521933">تماس تلفنی</a></div></section>
+</main><footer>PARMIS · پوشاک زنانه　|　با عشق برای سلیقه‌ی تو انتخاب شده.</footer>
+<script>document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.item').forEach(x=>x.hidden=b.dataset.cat!=='all'&&x.dataset.cat!==b.dataset.cat)}));</script>
+</body></html>
