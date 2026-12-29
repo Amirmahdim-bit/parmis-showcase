@@ -1,1 +1,45 @@
-async function load(){const r=await fetch('/api/products');const ps=await r.json();document.querySelector('#list').innerHTML=ps.length?ps.map(p=>`<article class="product">${p.image?`<img src="${p.image}" alt="">`:''}<div><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p><b>${esc(p.price)}</b></div></article>`).join(''):'<p style="text-align:center">به‌زودی مدل‌های جدید اضافه می‌شوند.</p>'}function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}load();
+
+async function load() {
+  const list = document.querySelector('#list');
+
+  try {
+    const response = await fetch('/api/products');
+    const products = await response.json();
+
+    list.innerHTML = products.length
+      ? products.map(product => `
+          <article class="product">
+            ${product.image
+              ? `<img src="${product.image}" alt="${escapeHTML(product.name)}">`
+              : ''}
+            <div>
+              <h3>${escapeHTML(product.name)}</h3>
+              <p>${escapeHTML(product.description)}</p>
+              <b>${escapeHTML(product.price)}</b>
+              <p>${escapeHTML(product.category)}</p>
+              <a class="btn"
+                 href="https://wa.me/?text=${encodeURIComponent('سلام، این مدل رو می‌خواستم: ' + product.name)}"
+                 target="_blank">
+                سفارش در واتساپ
+              </a>
+            </div>
+          </article>
+        `).join('')
+      : '<p style="text-align:center">به‌زودی مدل‌های جدید اضافه می‌شوند.</p>';
+
+  } catch (error) {
+    list.innerHTML = '<p>خطا در دریافت محصولات</p>';
+  }
+}
+
+function escapeHTML(value) {
+  return String(value || '').replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[char]);
+}
+
+load();
