@@ -1,4 +1,3 @@
-
 const msg = document.querySelector('#msg');
 const form = document.querySelector('#form');
 
@@ -31,7 +30,7 @@ async function login() {
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
 
-  const button = form.querySelector('button');
+  const button = form.querySelector('#submitBtn');
   button.disabled = true;
   button.textContent = 'در حال ثبت...';
 
@@ -50,13 +49,14 @@ form.addEventListener('submit', async (event) => {
 
     alert('لباس با موفقیت اضافه شد ❤️');
     form.reset();
+    document.querySelector('#preview').style.display = 'none';
     await refresh();
 
   } catch {
     alert('ارتباط با سرور برقرار نشد');
   } finally {
     button.disabled = false;
-    button.textContent = 'ثبت مدل';
+    button.textContent = 'ثبت لباس جدید';
   }
 });
 
@@ -66,16 +66,19 @@ async function refresh() {
 
   document.querySelector('#items').innerHTML =
     products.map(product => `
-      <div class="admin-product">
-        ${product.image ? `<img src="${product.image}" width="80" alt="">` : ''}
-        <span>${escapeHTML(product.name)}</span>
-        <button onclick="del('${product.id}')">حذف</button>
+      <div class="product-row">
+        ${product.image ? `<img src="${product.image}" alt="">` : ''}
+        <div class="product-info">
+          <strong>${escapeHTML(product.name)}</strong>
+          <small>${escapeHTML(product.price)}</small>
+        </div>
+        <button class="delete" onclick="del('${product.id}')">حذف</button>
       </div>
-    `).join('') || 'هنوز لباسی ثبت نشده است.';
+    `).join('') || 'هنوز مدلی ثبت نشده است.';
 }
 
 async function del(id) {
-  if (!confirm('این لباس حذف شود؟')) return;
+  if (!confirm('این مدل حذف شود؟')) return;
 
   const response = await fetch('/api/products/' + encodeURIComponent(id), {
     method: 'DELETE'
@@ -86,6 +89,11 @@ async function del(id) {
   } else {
     alert('حذف ناموفق بود');
   }
+}
+
+async function logout() {
+  await fetch('/api/logout', { method: 'POST' });
+  location.reload();
 }
 
 function escapeHTML(value) {
