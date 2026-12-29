@@ -34,7 +34,7 @@ const read = ()=>JSON.parse(fs.readFileSync(DATA,'utf8'));
 const write = p=>fs.writeFileSync(DATA,JSON.stringify(p,null,2));
 const auth = (req,res,next)=>req.session.admin ? next() : res.status(401).json({error:'ابتدا وارد مدیریت شوید.'});
 
-app.post('/api/login',(req,res)=>{
+app.post('/api/login',(req,res)=>{console.log('UPLOAD REQUEST:', req.file, req.body);
   const pass = process.env.ADMIN_PASSWORD;
   if (!pass || pass==='change-this-password') return res.status(500).json({error:'ابتدا رمز مدیریت را در تنظیمات هاست تعیین کنید.'});
   if (req.body.password !== pass) return res.status(401).json({error:'رمز اشتباه است.'});
