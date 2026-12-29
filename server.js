@@ -24,12 +24,12 @@ app.use(session({
 }));
 app.use('/uploads', express.static(UPLOADS));
 app.use(express.static(path.join(__dirname, 'public')));
-
-const storage = multer.diskStorage({
-  destination: (req,file,cb)=>cb(null,UPLOADS),
-  filename: (req,file,cb)=>cb(null,Date.now()+'-'+file.originalname.replace(/[^a-zA-Z0-9._-]/g,'_'))
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: {
+    fileSize: 5 * 1024 * 1024
+  }
 });
-const upload = multer({storage, limits:{fileSize:20*1024*1024}});
 const read = ()=>JSON.parse(fs.readFileSync(DATA,'utf8'));
 const write = p=>fs.writeFileSync(DATA,JSON.stringify(p,null,2));
 const auth = (req,res,next)=>req.session.admin ? next() : res.status(401).json({error:'ابتدا وارد مدیریت شوید.'});
