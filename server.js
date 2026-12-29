@@ -24,6 +24,8 @@ app.use(session({
 }));
 app.use('/uploads', express.static(UPLOADS));
 app.use(express.static(path.join(__dirname, 'public')));
+const UPLOADS = path.join(__dirname, 'uploads');
+fs.mkdirSync(UPLOADS, {recursive:true});
 const upload = multer({
   storage: multer.memoryStorage(),
   limits: {
