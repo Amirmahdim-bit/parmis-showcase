@@ -1,58 +1,59 @@
 
 const msg = document.querySelector('#msg');
+const form = document.querySelector('#form');
 
 async function login() {
   try {
-    const r = await fetch('/api/login', {
+    const response = await fetch('/api/login', {
       method: 'POST',
-      headers: {'Content-Type': 'application/json'},
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         password: document.querySelector('#pass').value
       })
     });
 
-    const d = await r.json();
+    const data = await response.json();
 
-    if (r.ok) {
-      document.querySelector('#login').hidden = true;
-      document.querySelector('#panel').hidden = false;
-      await refresh();
-    } else {
-      msg.textContent = d.error || 'خطا در ورود';
+    if (!response.ok) {
+      msg.textContent = data.error || 'ورود ناموفق بود';
+      return;
     }
-  } catch (e) {
+
+    document.querySelector('#login').hidden = true;
+    document.querySelector('#panel').hidden = false;
+    await refresh();
+
+  } catch {
     msg.textContent = 'ارتباط با سرور برقرار نشد';
   }
 }
 
-const form = document.querySelector('#form');
-
-form.addEventListener('submit', async (e) => {
-  e.preventDefault();
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
 
   const button = form.querySelector('button');
   button.disabled = true;
   button.textContent = 'در حال ثبت...';
 
   try {
-    const r = await fetch('/api/products', {
+    const response = await fetch('/api/products', {
       method: 'POST',
       body: new FormData(form)
     });
 
-    const data = await r.json();
+    const data = await response.json();
 
-    if (!r.ok) {
+    if (!response.ok) {
       alert(data.error || 'ثبت محصول ناموفق بود');
       return;
     }
 
-    alert('محصول با موفقیت ثبت شد ❤️');
+    alert('لباس با موفقیت اضافه شد ❤️');
     form.reset();
     await refresh();
 
-  } catch (error) {
-    alert('خطا در ارتباط با سرور');
+  } catch {
+    alert('ارتباط با سرور برقرار نشد');
   } finally {
     button.disabled = false;
     button.textContent = 'ثبت مدل';
@@ -60,23 +61,39 @@ form.addEventListener('submit', async (e) => {
 });
 
 async function refresh() {
-  const r = await fetch('/api/products');
-  const ps = await r.json();
+  const response = await fetch('/api/products');
+  const products = await response.json();
 
   document.querySelector('#items').innerHTML =
-    ps.map(p => `
-      <p>
-        ${p.name}
-        <button onclick="del('${p.id}')">حذف</button>
-      </p>
-    `).join('') || 'هنوز مدلی ثبت نشده است.';
+    products.map(product => `
+      <div class="admin-product">
+        ${product.image ? `<img src="${product.image}" width="80" alt="">` : ''}
+        <span>${escapeHTML(product.name)}</span>
+        <button onclick="del('${product.id}')">حذف</button>
+      </div>
+    `).join('') || 'هنوز لباسی ثبت نشده است.';
 }
 
 async function del(id) {
-  if (confirm('این مدل حذف شود؟')) {
-    await fetch('/api/products/' + id, {
-      method: 'DELETE'
-    });
+  if (!confirm('این لباس حذف شود؟')) return;
+
+  const response = await fetch('/api/products/' + encodeURIComponent(id), {
+    method: 'DELETE'
+  });
+
+  if (response.ok) {
     await refresh();
+  } else {
+    alert('حذف ناموفق بود');
   }
+}
+
+function escapeHTML(value) {
+  return String(value || '').replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[char]);
 }
