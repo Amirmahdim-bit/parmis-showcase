@@ -49,6 +49,7 @@ app.post('/api/products',auth,upload.single('image'),(req,res)=>{
 });
 app.delete('/api/products/:id',auth,(req,res)=>{
   const products=read().filter(p=>p.id!==req.params.id); write(products); res.json({ok:true});
+  });
 app.listen(PORT, '0.0.0.0', () => {
   console.log('PARMIS running on ' + PORT);
 });
